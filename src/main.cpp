@@ -63,23 +63,23 @@ void loop() {
       bool newState = !servoStates[0]; // Determine new state from the first servo
       for (int i = 0; i < NUM_SERVOS; i++) {
         if (newState) {
-          openServo(i);
+          openServo(i * 2);
         } else {
-          closeServo(i);
+          closeServo(i * 2);
         }
         servoStates[i] = newState;
       }
     }
     // Single mode: open one servo at a time
     else if (mode_switch > SBUS_LOW && mode_switch < SBUS_HIGH) {
-      openServo(currentServo);
+      openServo(currentServo * 2);
       servoStates[currentServo] = true;
       currentServo = (currentServo + 1) % NUM_SERVOS; // Move to next servo, wrap around
     }
     // All mode: open all servos
     else if (mode_switch > SBUS_HIGH) {
       for (int i = 0; i < NUM_SERVOS; i++) {
-        openServo(i);
+        openServo(i * 2);
         servoStates[i] = true;
       }
     }
